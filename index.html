@@ -3,90 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- TODO: update the description with your own one-liner (used by search engines & link previews) -->
-  <title>Sishir Adhikari</title>
-  <meta name="description" content="Personal website of Sishir Adhikari." />
-
+  <title>Sishir Adhikari · CS + Math @ UChicago</title>
+  <meta name="description" content="Sishir Adhikari: Computer Science and Mathematics student at the University of Chicago. Software engineer, market-making nerd, builder of simulation engines." />
+  <meta property="og:title" content="Sishir Adhikari" />
+  <meta property="og:description" content="CS + Math at the University of Chicago. Software engineering, markets, and simulation engines." />
+  <meta property="og:type" content="website" />
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- ===================== HEADER / NAV ===================== -->
+  <canvas id="trail" aria-hidden="true"></canvas>
+  <div class="glow glow--a" aria-hidden="true"></div>
+  <div class="glow glow--b" aria-hidden="true"></div>
+
   <header class="site-header">
     <nav class="nav container" aria-label="Primary">
-      <a class="nav__brand" href="/">Sishir Adhikari</a>
+      <a class="nav__brand" href="#top">sishir<span>.</span></a>
       <ul class="nav__links">
         <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#leadership">Leadership</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <!-- ===================== HERO ===================== -->
+  <main id="top">
     <section class="hero container">
-      <h1 class="hero__name">Sishir Adhikari</h1>
-      <!-- TODO: replace with your real tagline / what you do -->
-      <p class="hero__tagline">Builder · Learner · Writing code and shipping ideas.</p>
+      <p class="hero__eyebrow">University of Chicago &rsquo;29</p>
+      <h1 class="hero__name">Hi, I&rsquo;m <span class="gradient-text">Sishir Adhikari</span></h1>
+      <p class="hero__tagline">
+        I study <strong>Computer Science</strong> + <strong>Mathematics</strong> and I&rsquo;m into
+        <span class="rotator" id="rotator" aria-live="off">simulation engines</span><span class="caret" aria-hidden="true"></span>
+      </p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="#projects">View Projects</a>
-        <a class="btn btn--ghost" href="#contact">Get in Touch</a>
+        <a class="btn btn--primary" href="#projects">See my work</a>
+        <a class="btn btn--ghost" href="Sishir-Adhikari-Resume.pdf">Resume PDF</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/sishir-adhikari-7b8bb331b/" rel="me">LinkedIn</a>
+        <a class="btn btn--ghost" href="https://github.com/sishir66" rel="me">GitHub</a>
       </div>
     </section>
 
-    <!-- ===================== ABOUT ===================== -->
-    <section id="about" class="section container">
+    <section id="about" class="section container reveal">
       <h2 class="section__title">About</h2>
-      <!-- TODO: replace this placeholder with a couple of sentences about yourself -->
       <p class="prose">
-        Hi, I'm Sishir. This is a short bio placeholder — swap it out for a
-        sentence or two about who you are, what you work on, and what you're
-        interested in.
+        I&rsquo;m a Computer Science and Mathematics student at the University of Chicago
+        (B.S., expected June 2029). I like building things where the numbers have to hold up:
+        engines you can benchmark, bugs you can reproduce, results you can defend.
       </p>
+      <p class="prose"><strong>Coursework:</strong> Real Analysis I&ndash;III, Abstract Linear Algebra,
+        Intro to Mathematical Probability, Intro to CS I&ndash;II.</p>
+      <ul class="chips" aria-label="Interests">
+        <li>🏋️ Weight lifting</li>
+        <li>♟️ Chess</li>
+        <li>⚽ Soccer</li>
+        <li>👑 Clash Royale</li>
+        <li>🍳 Cooking</li>
+      </ul>
     </section>
 
-    <!-- ===================== PROJECTS ===================== -->
-    <section id="projects" class="section container">
+    <section id="experience" class="section container reveal">
+      <h2 class="section__title">Experience</h2>
+      <p class="section__subtitle">Software engineering internships and a lot of debugging.</p>
+
+      <ol class="timeline">
+        <li class="entry">
+          <div class="entry__head">
+            <h3 class="entry__org">KindEd Digital Curriculum</h3>
+            <span class="entry__date">Jul &ndash; Sep 2026</span>
+          </div>
+          <p class="entry__role">Software Engineering Intern</p>
+          <ul class="entry__list">
+            <li>Root-caused two silent delivery failures in Django by tracing the request lifecycle from routing through ORM query, isolating a <code>.first()</code> call that collapsed a many-to-many relationship; both reproduced in regression tests</li>
+            <li>Traced a cross-school reporting discrepancy to a missing model foreign key, not a query bug; wrote a scoping fix and reverted it when tests showed it zeroed legitimately imported baselines</li>
+            <li>Gated relational one-liner insights on an exploratory heatmap/network-graph page by Pearson r strength (.2/.3/.5+), raising the strong threshold above convention to offset self-report under-reporting</li>
+          </ul>
+        </li>
+
+        <li class="entry">
+          <div class="entry__head">
+            <h3 class="entry__org">Timing LLC</h3>
+            <span class="entry__date">Mar &ndash; Jun 2026</span>
+          </div>
+          <p class="entry__role">Software Engineering Intern</p>
+          <ul class="entry__list">
+            <li>Diagnosed and fixed silent data-corruption bugs in a contact import pipeline: interactions serialized to a string and dropped by the backend, a sorted-index mismatch importing the wrong contact, and a stale-<code>lastIndex</code> regex</li>
+            <li>Architected Google OAuth for a React Native (Expo) iOS app with SecureStore persistence and JWT injection, eliminating an async sign-out race condition by replacing implicit auth listeners with explicit navigation guards</li>
+          </ul>
+        </li>
+
+        <li class="entry">
+          <div class="entry__head">
+            <h3 class="entry__org">University of Chicago</h3>
+            <span class="entry__date">Sep 2025 &ndash; Feb 2026</span>
+          </div>
+          <p class="entry__role">IT Intern</p>
+          <ul class="entry__list">
+            <li>Designed test cases for ServiceNow&rsquo;s AI assistant, including explicit-language edge cases between customer- and employee-facing channels; scored 200+ responses on a 6-point rubric; authored 10 knowledge-base articles</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" class="section container reveal">
       <h2 class="section__title">Projects</h2>
-      <p class="section__subtitle">A few things I've been working on.</p>
+      <p class="section__subtitle">The stuff I&rsquo;ve built and put out in public.</p>
 
-      <!-- TODO: duplicate a .card block for each real project and fill in the details -->
-      <div class="cards">
-        <article class="card">
-          <h3 class="card__title">Project One</h3>
-          <p class="card__desc">Short description of what this project is and why it matters.</p>
-          <!-- TODO: point href at the real repo / live demo -->
-          <a class="card__link" href="#">Learn more &rarr;</a>
-        </article>
+      <article class="feature">
+        <div class="feature__head">
+          <h3 class="feature__title">PokerEngine</h3>
+          <div class="tags"><span>Python</span><span>C</span><span>PyTorch</span><span>NumPy</span><span>pytest</span></div>
+        </div>
+        <p class="feature__desc">
+          A multi-agent heads-up No-Limit Hold&rsquo;em decision engine with a C hand evaluator and
+          four agents that each decide differently: <code>Fish</code>, <code>Grinder</code>,
+          <code>QuantGrid</code> and <code>Whale</code>. It plays seeded sessions and reports win rate in
+          BB/100 with 95% confidence intervals.
+        </p>
 
-        <article class="card">
-          <h3 class="card__title">Project Two</h3>
-          <p class="card__desc">Short description of what this project is and why it matters.</p>
-          <a class="card__link" href="#">Learn more &rarr;</a>
-        </article>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__num"><span data-count="23.7" data-decimals="1">23.7</span></div>
+            <div class="stat__label">BB/100: Grinder over Fish<br />(10 seeds × 20,000 hands)</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num"><span data-count="12.6" data-decimals="1">12.6</span>×</div>
+            <div class="stat__label">speedup on the Monte Carlo<br />loop with the C extension</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num"><span data-count="10">10</span>/10</div>
+            <div class="stat__label">seeds with a 95% CI<br />that excludes zero</div>
+          </div>
+        </div>
 
-        <article class="card">
-          <h3 class="card__title">Project Three</h3>
-          <p class="card__desc">Short description of what this project is and why it matters.</p>
-          <a class="card__link" href="#">Learn more &rarr;</a>
-        </article>
+        <div class="bars" aria-label="Time per 7-card hand evaluation">
+          <div class="bar"><span class="bar__name">Pure Python</span><span class="bar__track"><i class="bar__fill" style="--w:100%"></i></span><span class="bar__val">46.5 µs</span></div>
+          <div class="bar"><span class="bar__name">C evaluator</span><span class="bar__track"><i class="bar__fill bar__fill--alt" style="--w:7.1%"></i></span><span class="bar__val">3.3 µs</span></div>
+        </div>
+
+        <ul class="entry__list">
+          <li>Raised the significance benchmark from 5,000 to 20,000 hands after re-derivation showed 5,000 cleared a 95% CI in only 3 of 10 seeds, and validated the test by injecting a logic inversion and confirming the result flipped sign</li>
+          <li>Profiled the Monte Carlo loop to a single function holding over 96% of runtime, then shipped a narrow C extension via ctypes FFI with a pure-Python fallback, measuring a 12.6x speedup</li>
+          <li>Replaced a trained PyTorch MLP hand classifier with exact tuple-based evaluation after finding its scalar output silently collapsed within-category information, breaking kicker comparison in the Monte Carlo comparator</li>
+        </ul>
+
+        <a class="card__link" href="https://github.com/sishir66/poker-engine-hybrid">View on GitHub &rarr;</a>
+      </article>
+    </section>
+
+    <section id="leadership" class="section container reveal">
+      <h2 class="section__title">Leadership &amp; Activities</h2>
+      <ol class="timeline">
+        <li class="entry">
+          <div class="entry__head">
+            <h3 class="entry__org">The Derivatives Group</h3>
+            <span class="entry__date">Sep 2026 &ndash; Present</span>
+          </div>
+          <p class="entry__role">Associate</p>
+          <ul class="entry__list">
+            <li>Built a phone-first market-making game for first-years: three timed rounds (cards, dice, Fermi estimation) against a bot holding private information, with a live leaderboard through Google Forms and Sheets</li>
+            <li>Vetted deal pools by simulating a range of player types across 300 card and 600 dice deals, keeping only pools where leaderboard rank tracked decision quality over luck (correlation 0.90+)</li>
+          </ul>
+        </li>
+        <li class="entry">
+          <div class="entry__head">
+            <h3 class="entry__org">Financial Markets at Booth School of Business</h3>
+            <span class="entry__date">Feb 2026 &ndash; Present</span>
+          </div>
+          <p class="entry__role">Analyst</p>
+          <ul class="entry__list">
+            <li>Admitted to a multi-year program: Booth coursework, workshops on market making and macro trading</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills" class="section container reveal">
+      <h2 class="section__title">Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, Java, JavaScript, TypeScript</dd></div>
+        <div><dt>Frameworks &amp; Libraries</dt><dd>Django, React Native (Expo), PyTorch, NumPy, Pandas</dd></div>
+        <div><dt>Tools &amp; Infrastructure</dt><dd>PostgreSQL, Supabase, Git, pytest</dd></div>
+      </dl>
+      <div class="marquee" aria-hidden="true">
+        <ul class="marquee__track">
+          <li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>Django</li><li>React Native</li><li>PyTorch</li><li>NumPy</li><li>Pandas</li><li>PostgreSQL</li><li>Supabase</li><li>Git</li><li>pytest</li>
+          <li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>Django</li><li>React Native</li><li>PyTorch</li><li>NumPy</li><li>Pandas</li><li>PostgreSQL</li><li>Supabase</li><li>Git</li><li>pytest</li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <!-- ===================== FOOTER ===================== -->
   <footer id="contact" class="site-footer">
     <div class="container">
-      <h2 class="footer__title">Get in touch</h2>
-      <!-- TODO: replace the # placeholders with your real profile URLs / email -->
+      <h2 class="footer__title">Let&rsquo;s talk</h2>
       <ul class="footer__links">
-        <li><a href="mailto:you@example.com">Email</a></li>
-        <li><a href="#" rel="me">GitHub</a></li>
-        <li><a href="#" rel="me">LinkedIn</a></li>
-        <li><a href="#" rel="me">X / Twitter</a></li>
+        <li><a href="mailto:sadhikari66@uchicago.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6-9 6zM7 12.5V17c0 1 2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/></svg>School email</a></li>
+        <li><a href="mailto:Sishiradhikari66@outlook.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></li>
+        <li><a href="https://www.linkedin.com/in/sishir-adhikari-7b8bb331b/" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17V10M7 7v.01M11 17v-7m0 3.5c0-2 1.5-3.5 3.5-3.5S18 11.5 18 13.5V17"/></svg>LinkedIn</a></li>
+        <li><a href="https://github.com/sishir66" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>GitHub</a></li>
+        <li><a href="Sishir-Adhikari-Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>Resume</a></li>
       </ul>
-      <!-- TODO: update the year/name as you like -->
       <p class="footer__copy">&copy; 2026 Sishir Adhikari</p>
     </div>
   </footer>
